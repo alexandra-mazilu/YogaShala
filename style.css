@@ -1,0 +1,498 @@
+/* ============================================================
+   YOGA SHALA SHANGRI LA — style.css
+   Palette from the brand: plum logo, cream walls, straw mats,
+   brass gong.
+   ============================================================ */
+/* ============================================================
+   YOGA SHALA SHANGRI LA
+   Palette drawn from the brand: plum logo, cream walls,
+   straw mats, brass gong.
+   ============================================================ */
+:root{
+  --plum:#7B2159;
+  --plum-soft:#9A3B77;
+  --aubergine:#38102E;
+  --night:#26091F;
+  /* gong section, address card + footer: halfway between the top section and the near-black purple */
+  --purple-bg:
+    radial-gradient(1200px 700px at 50% -10%, #752E5E 0%, transparent 60%),
+    linear-gradient(165deg,#611B49 0%, #441135 100%);
+  --cream:#FBF5E9;
+  --sand:#EDE0C8;
+  --straw:#D9C49A;
+  --brass:#C69B45;
+  --brass-light:#E3C075;
+  --ink:#33192B;
+  --ink-soft:#6A4A5F;
+
+  --font-display:'roca', 'Marcellus', serif;
+  --font-script:'Caveat', cursive;
+  /* one size for every handwritten text on the site */
+  --script-size:clamp(1.65rem,3.1vw,2.35rem);
+  --font-body:'Mulish', sans-serif;
+
+  --ease-breath:cubic-bezier(.45,0,.2,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--cream);
+  overflow-x:hidden;
+  line-height:1.7;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;}
+::selection{background:var(--plum);color:var(--cream);}
+
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;}
+.script{font-family:var(--font-script);}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 2rem;
+  transition:background .4s,box-shadow .4s,padding .4s;
+}
+.nav.scrolled{
+  background:rgba(251,245,233,.92);
+  backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 rgba(123,33,89,.12);
+  padding:.55rem 2rem;
+}
+.nav-brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;}
+.nav-brand > img{width:34px;height:auto;filter:brightness(0) invert(1);transition:filter .4s;}
+.nav.scrolled .nav-brand > img{filter:none;}
+/* logo lettering in one row: white over the photo, purple on the cream menu */
+/* the g tails hang below the letters, so the text is lowered to put the letters (not the tails) mid-mark */
+.nav-brand .word{position:relative;display:block;width:214px;transform:translateY(14%);}
+.nav-brand .word img{display:block;width:100%;height:auto;transition:opacity .4s;}
+.nav-brand .word .on-light{position:absolute;inset:0;opacity:0;}
+.nav.scrolled .nav-brand .word .on-dark{opacity:0;}
+.nav.scrolled .nav-brand .word .on-light{opacity:1;}
+.nav-links{display:flex;gap:1.6rem;list-style:none;margin-left:auto;}
+.nav-links a{white-space:nowrap;}
+.nav-links a{
+  text-decoration:none;font-size:.92rem;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(251,245,233,.85);transition:color .3s;
+}
+.nav.scrolled .nav-links a{color:var(--ink-soft);}
+.nav-links a:hover{color:var(--brass);}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;}
+.nav-toggle span{display:block;width:24px;height:2px;background:var(--cream);margin:5px 0;transition:.3s;}
+.nav.scrolled .nav-toggle span{background:var(--plum);}
+/* subpages: the current page in the menu, and a light "close" button on the open menu */
+.nav-links a[aria-current="page"]{color:var(--plum);font-weight:700;}
+.nav.scrolled .nav-toggle[aria-expanded="true"] span{background:var(--cream);}
+
+/* language switch */
+.lang-switch{display:flex;gap:.3rem;margin-left:1.6rem;}
+.lang-switch button{
+  display:flex;align-items:center;gap:.4rem;padding:.3rem .55rem;
+  background:none;border:1px solid transparent;border-radius:999px;cursor:pointer;
+  font-family:var(--font-body);font-size:.95rem;font-weight:700;letter-spacing:.08em;line-height:1;
+  color:var(--cream);opacity:.65;transition:opacity .3s,color .4s,border-color .3s;
+}
+.lang-switch button:hover{opacity:1;}
+.lang-switch button[aria-pressed="true"]{opacity:1;border-color:var(--brass);}
+.lang-switch svg{width:21px;height:14px;border-radius:2px;flex:none;}
+.nav.scrolled .lang-switch button{color:var(--plum);}
+
+/* ---------- Hero ---------- */
+.hero{
+  /* photo of the shala, standing on the bottom edge; its purple top melts into the glow above */
+  --photo:url("assets/hero-shala.webp");
+  --photo-w:max(100vw, 1000px);
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:var(--cream);
+  background:
+    linear-gradient(0deg, rgba(95,25,73,.85) 0, rgba(95,25,73,0) 9rem),
+    radial-gradient(1200px 600px at 50% -10%, #A0407E 0%, rgba(160,64,126,0) 60%),
+    linear-gradient(180deg, #8A2564 0, rgba(138,37,100,0) 22rem),
+    var(--photo) center bottom / var(--photo-w) auto no-repeat,
+    #5F1949;
+  overflow:hidden;
+  /* the gong frame is .34 x photo width tall: this padding keeps the buttons just above it */
+  padding:5.5rem 1.5rem calc(var(--photo-w) * .34 + 1rem);
+}
+.hero-stars{position:absolute;inset:0 0 55% 0;pointer-events:none;}
+.hero-stars i{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:var(--brass-light);opacity:0;
+  animation:twinkle 6s infinite;
+}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.7;transform:scale(1)}}
+
+/* The picture mark sits between 30.3% and 62.2% of the logo image; each layer hides the rest. */
+.hero-logo{
+  position:relative;width:min(560px,100%);
+  filter:drop-shadow(0 12px 40px rgba(0,0,0,.35));
+}
+.hero-logo img{width:100%;height:auto;}
+.hero-logo .words{clip-path:polygon(0 0,30.3% 0,30.3% 100%,62.2% 100%,62.2% 0,100% 0,100% 100%,0 100%);}
+.hero-logo .mark{
+  position:absolute;inset:0;clip-path:inset(0 37.8% 0 30.3%);
+  transform-origin:45.9% 42.4%;animation:breathe 7s var(--ease-breath) infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+.hero .tagline{max-width:56ch;margin:.9rem auto 0;font-weight:300;font-size:1.18rem;color:rgba(251,245,233,.82);letter-spacing:.03em;}
+
+.hero-cta{margin-top:1.6rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+.btn{
+  font-family:var(--font-body);
+  display:inline-block;padding:.75rem 1.9rem;border-radius:999px;
+  font-size:1rem;text-wrap:balance;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  transition:transform .3s,box-shadow .3s,background .3s,color .3s;border:1px solid transparent;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-brass{background:var(--brass);color:var(--night);box-shadow:0 8px 24px rgba(198,155,69,.35);}
+.btn-brass:hover{background:var(--brass-light);}
+.btn-ghost{background:none;border-color:rgba(251,245,233,.5);color:var(--cream);}
+.btn-ghost:hover{border-color:var(--cream);background:rgba(251,245,233,.08);}
+
+/* scroll cue: infinity that draws itself forever */
+.scroll-cue{
+  white-space:nowrap;
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  color:rgba(251,245,233,.75);font-size:.9rem;letter-spacing:.2em;text-transform:uppercase;
+  cursor:pointer;border:none;background:none;font-family:var(--font-body);
+}
+.scroll-cue svg{width:62px;height:28px;}
+.scroll-cue .infinity{fill:var(--brass-light);}
+.scroll-cue .brush{
+  fill:none;stroke:#fff;stroke-width:15.5;
+  stroke-dasharray:1 1.2;stroke-dashoffset:0;
+  animation:drawloop 3.4s var(--ease-breath) infinite;
+}
+@keyframes drawloop{0%{stroke-dashoffset:1.1}50%,60%{stroke-dashoffset:0}100%{stroke-dashoffset:-1.1}}
+
+/* ---------- Sections ---------- */
+section{position:relative;z-index:1;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.5rem;}
+.section-pad{padding:6.5rem 0;}
+.eyebrow{
+  font-size:1.1rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--brass);margin-bottom:.9rem;display:flex;align-items:center;gap:.7rem;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--brass);}
+h2,.teacher-page h1{font-size:clamp(1.9rem,4.2vw,2.9rem);color:var(--plum);margin-bottom:1.1rem;}
+.dark h2{color:var(--cream);}
+.script-lead{font-family:var(--font-script);font-size:var(--script-size);line-height:1.35;text-wrap:balance;color:var(--plum-soft);margin-bottom:1rem;}
+.dark .script-lead{color:var(--brass-light);}
+p.lede{font-size:1.2rem;max-width:62ch;color:var(--ink-soft);}
+.dark p.lede{color:rgba(251,245,233,.78);}
+
+/* ---------- About / why join ---------- */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center;}
+.about-photo{
+  width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;
+  border-radius:50% 50% 4% 4%/40% 40% 3.2% 3.2%;box-shadow:0 14px 40px rgba(56,16,46,.18);
+}
+.why-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3.5rem;}
+.why-card{
+  background:#fff;border-radius:16px;padding:1.9rem 1.6rem;
+  border-top:3px solid var(--brass);
+  box-shadow:0 10px 30px rgba(56,16,46,.07);
+  transition:transform .35s var(--ease-breath),box-shadow .35s;
+}
+.why-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(56,16,46,.12);}
+.why-card .glyph{width:44px;height:44px;margin-bottom:1rem;}
+.why-card img.glyph{height:auto;}
+.why-card h3{color:var(--plum);font-size:1.42rem;margin-bottom:.5rem;}
+.why-card p{font-size:1.15rem;color:var(--ink-soft);}
+
+/* ---------- Teacher (alexandra-mazilu.html) ---------- */
+.teacher-page{background:var(--sand);padding-top:8rem;}
+.teacher-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:3.5rem;align-items:center;}
+.teacher-photo{
+  width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;
+  border-radius:200px 200px 18px 18px;box-shadow:0 14px 40px rgba(56,16,46,.18);
+}
+.teacher-grid .lede + .lede{margin-top:1rem;}
+.teacher-sign{margin:1.2rem 0 0;}
+.teacher-facts{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem;}
+.teacher-facts li{
+  background:var(--cream);border-radius:14px;padding:1.3rem 1rem;text-align:center;
+  border-top:3px solid var(--brass);
+}
+.teacher-facts strong{display:block;font-family:var(--font-display);font-weight:400;font-size:1.42rem;line-height:1.3;color:var(--plum);}
+.teacher-facts span{display:block;margin-top:.3rem;font-size:1.08rem;line-height:1.45;color:var(--ink-soft);text-wrap:balance;}
+.teacher-btn{display:block;width:fit-content;margin:2.6rem auto 0;}
+@media(max-width:920px){
+  .teacher-grid{grid-template-columns:1fr;gap:2.4rem;}
+  .teacher-photo{max-width:360px;margin:0 auto;}
+  .teacher-facts{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){.teacher-facts{gap:.8rem;}.teacher-facts li{padding:1.1rem .6rem;}.teacher-facts strong{font-size:1.25rem;}.teacher-facts span{font-size:1rem;}}
+
+/* ---------- Sound and stillness (dark) ---------- */
+.dark{
+  background:var(--purple-bg);
+  color:var(--cream);
+}
+.gong-stage{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:2.5rem;}
+.gong-holder{position:relative;display:flex;justify-content:center;}
+.gong-svg{position:relative;width:min(410px,84vw);cursor:pointer;}
+.gong-svg svg{width:100%;height:auto;}
+/* no box around the gong when pressed; with the Tab key its rim lights up instead */
+.gong-svg,.gong-svg:focus{outline:none;-webkit-tap-highlight-color:transparent;}
+.gong-svg:focus-visible #gongDisc .rim{stroke:#FBF5E9;stroke-width:3;}
+.gong-hint{
+  text-align:center;margin-top:1rem;font-family:var(--font-script);
+  font-size:var(--script-size);line-height:1.35;text-wrap:balance;color:var(--brass-light);
+}
+/* struck, the gong swings away from you and back, hanging from the beam, and slowly settles */
+.gong-disc{position:absolute;inset:0;transform-origin:50% 23%;}
+.gong-svg.ringing .gong-disc{animation:gongswing 7.5s cubic-bezier(.37,0,.63,1) .26s;}
+@keyframes gongswing{
+  0%{transform:perspective(650px) rotateX(0);animation-timing-function:cubic-bezier(.2,.6,.4,1);}
+  5%{transform:perspective(650px) rotateX(-10deg);}
+  15%{transform:perspective(650px) rotateX(7.4deg);}
+  25%{transform:perspective(650px) rotateX(-5.4deg);}
+  35%{transform:perspective(650px) rotateX(3.9deg);}
+  45%{transform:perspective(650px) rotateX(-2.8deg);}
+  55%{transform:perspective(650px) rotateX(2deg);}
+  65%{transform:perspective(650px) rotateX(-1.4deg);}
+  75%{transform:perspective(650px) rotateX(1deg);}
+  85%{transform:perspective(650px) rotateX(-.6deg);}
+  95%{transform:perspective(650px) rotateX(.3deg);}
+  100%{transform:perspective(650px) rotateX(0);}
+}
+/* the mallet rests on the gong; at a touch it draws back, strikes, bounces off and slowly returns.
+   It hits after .26s: the gong (delay above) and the ripples (HIT_MS in scripts.js) start then too */
+.gong-mallet{position:absolute;inset:0;transform-origin:73.5% 83.4%;}  /* turns around the end of its handle */
+.gong-svg.ringing .gong-mallet{animation:malletstrike 4s ease-in-out;}
+@keyframes malletstrike{
+  0%{transform:rotate(0) scale(1);}
+  3.5%{transform:rotate(6deg) scale(1.04);animation-timing-function:ease-in;}
+  6.5%{transform:rotate(-1deg) scale(.985);animation-timing-function:ease-out;}
+  16%{transform:rotate(4deg) scale(1.025);}
+  35%{transform:rotate(3deg) scale(1.02);}
+  100%{transform:rotate(0) scale(1);}
+}
+.ripples{position:fixed;left:0;pointer-events:none;z-index:55;}  /* golden circles, drawn in scripts.js */
+
+/* bowls */
+.bowls-row{
+  display:flex;align-items:flex-end;justify-content:center;gap:clamp(1rem,calc((100vw - 740px) / 6),3.2rem);
+  margin-top:2.6rem;flex-wrap:wrap;
+}
+.bowl{
+  background:none;border:none;cursor:pointer;text-align:center;
+  -webkit-tap-highlight-color:transparent;  /* no blue flash when touched on a phone */
+  color:rgba(251,245,233,.8);font-family:var(--font-body);
+  transition:transform .3s var(--ease-breath);
+}
+.bowl:hover{transform:translateY(-5px);}
+.bowl svg{margin:0 auto .45rem;}
+.bowl .b-name{font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;}
+.bowl .b-note{font-family:var(--font-script);font-size:var(--script-size);line-height:1.35;color:var(--brass-light);}
+.bath-btn{margin:2.2rem auto 0;display:block;padding-top:.95rem;padding-bottom:.95rem;}
+
+/* ---------- Breath interlude ---------- */
+.breath{
+  text-align:center;
+  background:linear-gradient(180deg,var(--cream),var(--sand));
+}
+.breath-circle{
+  width:min(220px,55vw);aspect-ratio:1;margin:2.4rem auto 0;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%, #A94684, var(--plum) 65%);
+  color:var(--cream);font-family:var(--font-display);letter-spacing:.14em;font-size:1.5rem;text-transform:uppercase;
+  box-shadow:0 0 0 14px rgba(123,33,89,.08),0 0 0 30px rgba(123,33,89,.04),0 24px 50px rgba(56,16,46,.25);
+  cursor:pointer;user-select:none;border:none;
+  transition:transform 4s var(--ease-breath);
+}
+/* no blue flash when touched on a phone (this circle and the round floating button) */
+.breath-circle,.next-breath{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;}
+.breath-circle.inhale{transform:scale(1.28);}
+.breath-circle.exhale{transform:scale(1);}
+.breath-note{margin-top:2.6rem;font-family:var(--font-script);font-size:var(--script-size);line-height:1.35;text-wrap:balance;color:var(--plum-soft);}
+
+/* ---------- Schedule ---------- */
+.sched-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:1.2rem;margin-top:2.6rem;
+}
+.day-card{
+  background:#fff;border-radius:14px;padding:1.3rem 1.1rem 1.1rem;
+  border:1px solid rgba(123,33,89,.1);
+  box-shadow:0 8px 24px rgba(56,16,46,.06);
+}
+.day-card h3{
+  font-size:1.12rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);
+  font-family:var(--font-body);font-weight:700;margin-bottom:.8rem;
+  padding-bottom:.55rem;border-bottom:1px dashed rgba(198,155,69,.4);
+}
+.class{display:flex;justify-content:space-between;gap:.5rem;padding:.42rem 0;font-size:1.22rem;line-height:1.5;}
+.class .t{color:var(--plum);font-weight:700;white-space:nowrap;}
+.class .n{color:var(--ink-soft);text-align:right;font-weight:700;}
+.class.special .n{color:var(--brass);}
+/* cards side by side: time above the class name, so the name has the full width */
+@media(min-width:480px){
+  .class{flex-direction:column;gap:.1rem;}
+  .class .n{text-align:left;}
+}
+.rest{font-family:var(--font-script);font-size:var(--script-size);line-height:1.35;color:var(--plum-soft);}
+.sched-note{margin-top:1.6rem;font-size:1.2rem;color:var(--ink-soft);}
+
+/* ---------- Prices ---------- */
+#schedule{padding-bottom:0;}  /* the prices follow on the same background */
+.price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin-top:2.6rem;}
+.price-card{padding:1.6rem 1.6rem 1.3rem;display:flex;flex-direction:column;}
+.price-card ul{list-style:none;flex:1;display:flex;flex-direction:column;justify-content:space-around;}
+.price-card li{display:flex;align-items:baseline;gap:.6rem;padding:.5rem 0;font-size:1.22rem;line-height:1.4;}
+/* the dots run behind the first line of the name; the name's white background hides them under the words */
+.price-card .n{flex:1;position:relative;color:var(--ink-soft);}
+.price-card .n::before{content:"";position:absolute;left:0;right:0;top:1.05em;border-bottom:2px dotted rgba(198,155,69,.55);}
+.price-card .n b{position:relative;font-weight:700;background:#fff;padding-right:.5rem;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+.price-card .p{font-family:var(--font-display);font-size:1.4rem;color:var(--plum);white-space:nowrap;text-align:right;}
+.price-card .p.free{color:var(--brass);font-weight:700;}
+.price-main{grid-row:span 2;}
+@media(min-width:921px){  /* the main card is taller, so its text is larger */
+  .price-main li{font-size:1.36rem;}
+  .price-main .p{font-size:1.75rem;}
+}
+@media(max-width:920px){.price-grid{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:480px){
+  .price-card{padding:1.3rem 1.1rem 1.1rem;}
+  .price-card h3{letter-spacing:.12em;}
+  .price-card li{font-size:1.04rem;gap:.35rem;}
+  .price-card .p{font-size:1.22rem;}
+}
+
+/* ---------- Visit / map ---------- */
+.visit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.6rem;align-items:stretch;margin-top:2.4rem;}
+.visit-card{
+  background:var(--purple-bg);
+  color:var(--cream);font-size:1.18rem;line-height:1.6;border-radius:18px;padding:2.2rem;
+  display:flex;flex-direction:column;justify-content:center;gap:1.2rem;
+}
+.visit-card .line{display:flex;gap:.9rem;align-items:flex-start;}
+.visit-card .line svg{flex:none;width:24px;height:24px;margin-top:.22rem;}
+.visit-card .line a{color:var(--brass-light);text-decoration:none;}
+.visit-card .line a:hover{text-decoration:underline;}
+.map-frame{
+  border-radius:18px;overflow:hidden;min-height:380px;
+  border:1px solid rgba(123,33,89,.15);box-shadow:0 14px 40px rgba(56,16,46,.12);
+}
+.map-frame iframe{width:100%;height:100%;min-height:380px;border:0;filter:saturate(.85);}
+
+/* ---------- Contact ---------- */
+.contact-grid{--cols:3;--gap:1.4rem;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);margin-top:2.4rem;}
+.contact-card{
+  width:calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  background:#fff;border-radius:16px;padding:1.8rem 1.5rem;text-align:center;
+  border:1px solid rgba(123,33,89,.1);box-shadow:0 8px 24px rgba(56,16,46,.06);
+  text-decoration:none;transition:transform .3s,box-shadow .3s;
+}
+.contact-card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(56,16,46,.12);}
+.contact-card svg{width:34px;height:34px;margin:0 auto .8rem;}
+.contact-card .label{font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:.35rem;}
+.contact-card .value{font-size:1.15rem;line-height:1.5;color:var(--plum);font-weight:700;word-break:break-word;}
+/* desktop: all five cards in one row */
+@media(min-width:1101px){
+  .contact-grid{--cols:5;--gap:1rem;}
+  .contact-card{padding:1.8rem .45rem;}
+  .contact-card .value{font-size:1rem;}
+  .contact-card .label{letter-spacing:.08em;}
+}
+
+/* ---------- Footer ---------- */
+footer{
+  background:var(--purple-bg);color:rgba(251,245,233,.85);
+  text-align:center;padding:3.6rem 1.5rem 2.4rem;
+}
+footer .f-logo{width:64px;height:auto;margin:0 auto 1rem;opacity:.9;}
+footer .f-script{font-family:var(--font-script);font-size:var(--script-size);line-height:1.35;text-wrap:balance;color:var(--brass-light);}
+footer small{display:block;margin-top:1.6rem;font-size:.95rem;letter-spacing:.04em;text-wrap:balance;}
+
+/* ---------- Floating next-breath button ---------- */
+.next-breath{
+  font-family:var(--font-body);
+  position:fixed;right:1.4rem;bottom:1.4rem;z-index:70;
+  width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--cream);box-shadow:0 10px 30px rgba(56,16,46,.28);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .3s;
+}
+.next-breath:hover{transform:translateY(-3px) scale(1.04);}
+.next-breath svg.ring{position:absolute;inset:0;transform:rotate(-90deg);}
+.next-breath .ring circle{fill:none;stroke-width:3;}
+.next-breath .ring .bg{stroke:rgba(123,33,89,.15);}
+.next-breath .ring .fg{stroke:var(--plum);stroke-linecap:round;}
+.next-breath .mini{width:28px;height:auto;}
+.next-breath .tip{
+  position:absolute;right:74px;top:50%;transform:translateY(-50%);
+  background:var(--aubergine);color:var(--cream);font-size:.72rem;letter-spacing:.1em;
+  padding:.4rem .8rem;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.next-breath:hover .tip{opacity:1;}
+
+/* ---------- Responsive ---------- */
+/* seven menu items: a little tighter on small laptops, hamburger below that */
+@media(max-width:1480px){
+  .nav-links{gap:1rem;}
+  .nav-links a{letter-spacing:.07em;}
+}
+@media(max-width:1299px){
+  .nav-links a{letter-spacing:.12em;}
+  .nav-links{
+    position:fixed;inset:0 0 auto 0;top:0;padding:5rem 2rem 2rem;
+    flex-direction:column;gap:1.2rem;background:rgba(38,9,31,.97);
+    transform:translateY(-100%);transition:transform .4s var(--ease-breath);
+  }
+  .nav-links.open{transform:none;}
+  .nav-links a{color:var(--cream)!important;font-size:1.12rem;}
+  .nav-toggle{display:block;z-index:80;position:relative;order:3;margin-left:1rem;}
+  .lang-switch{z-index:80;position:relative;margin-left:auto;}
+  .nav-links.open ~ .lang-switch button{color:var(--cream);}
+}
+@media(max-width:920px){
+  .about-grid,.gong-stage,.visit-grid{grid-template-columns:1fr;}
+  .why-cards{grid-template-columns:1fr 1fr;}
+  .contact-grid{--cols:2;}
+  .about-photo{max-width:480px;margin:0 auto;}
+}
+@media(max-width:640px){
+  .hero{--photo:url("assets/hero-shala-small.webp");}
+  .hero .tagline{text-wrap:balance;}
+  .eyebrow{font-size:1rem;letter-spacing:.08em;gap:.6rem;}
+  .eyebrow::before{width:24px;flex:none;}
+  .scroll-cue{bottom:.3rem;gap:.1rem;letter-spacing:.08em;}
+  .nav,.nav.scrolled{padding-left:1rem;padding-right:1rem;}
+  .nav-brand{gap:.45rem;}
+  .nav-brand .word{width:160px;}
+  .nav-toggle{margin-left:.6rem;}
+  .lang-switch{gap:.1rem;}
+  .lang-switch button{flex-direction:column;gap:.25rem;padding:.35rem .45rem;border-radius:8px;font-size:.82rem;}
+  .why-cards{grid-template-columns:1fr;}
+  .contact-grid{--cols:1;}
+  .section-pad{padding:4.5rem 0;}
+  .teacher-page{padding-top:6.2rem;}
+  /* homepage: room for the round button below the last line */
+  footer:has(~ .next-breath){padding-bottom:6rem;}
+}
+/* tablets and phones: the seven bowls in three tidy rows, 2 + 3 + 2 */
+@media(max-width:1000px){
+  .bowls-row{display:grid;grid-template-columns:repeat(6,1fr);gap:1.7rem 0;max-width:540px;margin-left:auto;margin-right:auto;}
+  .bowl{grid-column:span 2;}
+  .bowl:nth-child(-n+2),.bowl:nth-child(n+6){grid-column:span 3;}
+}
+@media(max-width:400px){
+  .bowl .b-name{font-size:.88rem;letter-spacing:.05em;}
+}
+/* very small phones: keep some air between the logo and the flags */
+@media(max-width:350px){
+  .nav-brand .word{width:130px;}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+  html{scroll-behavior:auto;}
+}

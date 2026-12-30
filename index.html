@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  YOGA SHALA SHANGRI LA
+  Files: index.html + style.css + common.js + scripts.js + translations.js + assets/logo*.png
+  Subpages: alexandra-mazilu.html (the instructor; hidden for now, no links to it)
+            grija-de-mine.html + grija-de-mine.css (Romanian only)
+
+  🌍 TWO LANGUAGES: the Romanian texts are in this file, the English ones are
+  in translations.js. When you change a text here, change the line with the
+  same data-i18n label there too.
+
+  ✏️  QUICK EDITS (search in this file):
+  1. ADDRESS  → search "Str. Daliei"       (in the "Visit the shala" card)
+  2. MAP      → search "maps?q="           (the text after "q=" is the Google Maps
+                listing name + address, with "+" for spaces and "%2C" for commas)
+  3. EMAIL    → search "yogashala.shangrila@gmail" (2 places: card + mailto link)
+  4. PHONE    → search "+40 743"           (and the tel:+40743011787 link)
+  5. SCHEDULE → search "sched-grid"        (edit times/class names freely)
+  6. SOCIALS  → search "instagram", "facebook" or "youtube"
+
+  No build step needed — open index.html in a browser, or upload the
+  whole folder to any host (Netlify / GitHub Pages / cPanel).
+============================================================ -->
+<html lang="ro">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="meta.title">Yoga și băi de gong în Timișoara | Yoga Shala Shangri La</title>
+<meta name="description" data-i18n-content="meta.description" content="Clase de Slow Hatha Yoga, băi de gong și masaj sonor cu boluri Peter Hess®, în Timișoara (zona Buziașului). Prima clasă este gratuită pentru membrii noi." />
+<!-- for Google and for links shared on Facebook, WhatsApp etc. -->
+<link rel="canonical" href="https://yogashala.ro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yoga Shala Shangri La">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:url" content="https://yogashala.ro/">
+<meta property="og:title" content="Yoga și băi de gong în Timișoara | Yoga Shala Shangri La">
+<meta property="og:description" content="Clase de Slow Hatha Yoga, băi de gong și masaj sonor cu boluri Peter Hess®. Prima clasă este gratuită pentru membrii noi.">
+<meta property="og:image" content="https://yogashala.ro/assets/share-yogashala.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sala de yoga Yoga Shala Shangri La, cu gongul mare și bolurile Peter Hess">
+<meta name="twitter:card" content="summary_large_image">
+<!-- business details for Google: keep the address, phone and prices the same as on the page -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["SportsActivityLocation", "HealthAndBeautyBusiness"],
+  "@id": "https://yogashala.ro/#shala",
+  "name": "Yoga Shala Shangri La",
+  "alternateName": "YogaShala",
+  "url": "https://yogashala.ro/",
+  "logo": "https://yogashala.ro/assets/logo.png",
+  "image": "https://yogashala.ro/assets/share-yogashala.jpg",
+  "description": "Clase de Slow Hatha Yoga, băi de gong și masaj sonor cu boluri Peter Hess®, în Timișoara (zona Buziașului).",
+  "telephone": "+40743011787",
+  "email": "yogashala.shangrila@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Str. Daliei Nr. 7",
+    "postalCode": "307288",
+    "addressLocality": "Rudicica",
+    "addressRegion": "Timiș",
+    "addressCountry": "RO"
+  },
+  "areaServed": "Timișoara",
+  "hasMap": "https://www.google.com/maps?q=YogaShala+Shangri+La%2C+Str.+Daliei+7%2C+307288+Rudicica",
+  "sameAs": [
+    "https://www.facebook.com/yogashala.shangrila",
+    "https://www.instagram.com/yogashala.shangrila",
+    "https://www.youtube.com/@YogaShalaShangriLa"
+  ],
+  "priceRange": "50–265 Ron",
+  "currenciesAccepted": "RON",
+  "employee": { "@type": "Person", "name": "Alexandra Mazilu", "jobTitle": "Instructor de yoga" },
+  "makesOffer": [
+    { "@type": "Offer", "name": "Clasă de yoga, 1 intrare", "price": "50", "priceCurrency": "RON" },
+    { "@type": "Offer", "name": "Abonament yoga, 4 intrări/lună", "price": "160", "priceCurrency": "RON" },
+    { "@type": "Offer", "name": "Abonament yoga, 8 intrări/lună", "price": "265", "priceCurrency": "RON" },
+    { "@type": "Offer", "name": "Baie sonoră", "price": "80", "priceCurrency": "RON" },
+    { "@type": "Offer", "name": "Masaj sonor individual", "price": "150", "priceCurrency": "RON" }
+  ]
+}
+</script>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preload" as="image" type="image/webp" href="assets/hero-shala.webp" media="(min-width:641px)">
+<link rel="preload" as="image" type="image/webp" href="assets/hero-shala-small.webp" media="(max-width:640px)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Caveat:wght@500;600&family=Mulish:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://use.typekit.net/wsa3dmv.css?v=2">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ==================== NAV ==================== -->
+<nav class="nav" id="nav">
+  <a class="nav-brand" href="#top" data-i18n-aria-label="nav.home" aria-label="Yoga Shala Shangri La — acasă">
+    <img src="assets/logo.png" alt="" aria-hidden="true">
+    <span class="word" aria-hidden="true">
+      <img class="on-dark" src="assets/menu-logo-light.png" width="854" height="130" alt="">
+      <img class="on-light" src="assets/menu-logo-plum.png" width="854" height="130" alt="">
+    </span>
+  </a>
+  <button class="nav-toggle" id="navToggle" data-i18n-aria-label="nav.menu" aria-label="Deschide meniul" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" data-i18n="nav.about">Despre noi</a></li>
+    <li><a href="#sound" data-i18n="nav.sound">Sunet și liniște</a></li>
+    <li><a href="#schedule" data-i18n="nav.schedule">Program</a></li>
+    <li><a href="#prices" data-i18n="nav.prices">Tarife</a></li>
+    <li><a href="grija-de-mine.html" hreflang="ro" data-i18n="nav.care">Grijă de mine</a></li>
+    <li><a href="#visit" data-i18n="nav.visit">Cum ajungi</a></li>
+    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+  </ul>
+  <div class="lang-switch" role="group" aria-label="Limba / Language">
+    <button type="button" data-lang="ro" lang="ro" aria-label="Română" aria-pressed="true">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#002B7F" d="M0 0h10v20H0z"/><path fill="#FCD116" d="M10 0h10v20H10z"/><path fill="#CE1126" d="M20 0h10v20H20z"/></svg>
+      <span>RO</span>
+    </button>
+    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#C8102E" stroke-width="1.6" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6.600" d="M15 0v20M0 10h30"/><path stroke="#C8102E" stroke-width="4" d="M15 0v20M0 10h30"/></svg>
+      <span>EN</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero" id="top">
+  <div class="hero-stars" id="stars" aria-hidden="true"></div>
+  <!-- your long logo, shown twice: the words stay still, the picture mark breathes -->
+  <h1 class="hero-logo">
+    <img class="words" src="assets/Logo-long-white.png" width="1355" height="449" alt="Yoga Shala Shangri La">
+    <img class="mark" src="assets/Logo-long-white.png" width="1355" height="449" alt="" aria-hidden="true">
+  </h1>
+  <p class="tagline" data-i18n="hero.tagline">Bine ai venit acasă… în paradisul din tine. O shala mică și primitoare, unde respirația, mișcarea și sunetul se întâlnesc.</p>
+  <div class="hero-cta">
+    <a class="btn btn-brass" href="#schedule" data-i18n="hero.schedule">Vezi programul</a>
+    <a class="btn btn-ghost" href="#sound" data-i18n="hero.gong">Ascultă gongul</a>
+  </div>
+  <button class="scroll-cue" id="scrollCue" data-i18n-aria-label="hero.scrollLabel" aria-label="Derulează în jos">
+    <!-- the infinity from the logo; the "brush" line uncovers it, stroke by stroke -->
+    <svg viewBox="0 0 104 47" aria-hidden="true">
+      <mask id="cueBrush" maskUnits="userSpaceOnUse" x="-5" y="-5" width="114" height="57"><path class="brush" pathLength="1" d="M44.8 20.8C44.2 20.1 42.7 18.2 41.0 16.6C39.4 14.9 37.7 12.4 35.0 11.0C32.4 9.5 28.8 7.4 25.0 7.8C21.2 8.1 15.2 10.0 12.2 13.0C9.2 15.9 7.1 21.6 7.0 25.4C7.0 29.2 9.0 33.2 11.8 35.8C14.7 38.3 20.4 40.1 24.2 40.6C28.1 41.0 31.8 40.0 35.0 38.6C38.3 37.2 41.2 34.5 43.8 32.2C46.4 29.8 48.4 27.0 50.6 24.6C52.9 22.1 54.9 19.8 57.4 17.4C60.0 15.0 62.5 12.2 65.8 10.2C69.2 8.2 72.8 5.2 77.4 5.4C82.1 5.6 90.2 8.2 93.8 11.4C97.5 14.5 99.2 20.4 99.4 24.2C99.7 28.0 98.5 31.2 95.4 34.2C92.4 37.1 85.4 41.1 81.0 41.8C76.6 42.4 72.3 39.8 69.0 38.2C65.8 36.5 62.7 32.8 61.4 31.8"/></mask>
+      <path class="infinity" mask="url(#cueBrush)" d="M62.4 32.8C62.6 32.9 62.7 33 62.8 33.1C64.1 34.3 65.5 35.5 67 36.4C69.2 37.8 71.4 38.8 73.9 39.4C75.9 40 78 40.1 80.1 39.9C81.3 39.8 82.5 39.7 83.7 39.3C88.6 37.8 92.3 34.9 94.7 30.4C95.4 29.1 95.9 27.6 96.1 26.1C96.4 24.3 96.2 22.6 95.8 20.9C95.1 18.4 93.8 16.3 92 14.4C89.5 11.8 86.4 10.2 82.8 9.5C81.3 9.2 79.7 9.1 78.1 9.4C76.4 9.6 74.8 10.1 73.3 10.8C71.1 11.8 69.1 13.1 67.3 14.6C64.7 16.6 62.4 18.9 60.2 21.3C58.3 23.3 56.6 25.5 54.8 27.7C52.3 30.7 49.7 33.5 46.9 36.1C43.8 39 40.4 41.4 36.6 43.3C34.6 44.2 32.6 45 30.4 45.5C28.5 45.9 26.6 46.1 24.7 46C21 45.9 17.4 44.9 14.1 43.2C13.4 42.8 12.7 42.4 12 42C7.4 39.3 4 35.4 2.1 30.4C1.4 28.8 1 27.1 0.9 25.4C0.3 19.6 1.9 14.4 5.7 10C9.3 5.8 13.8 3.1 19.1 1.8C21 1.3 22.9 1.1 24.8 1.1C32.8 1.1 42.2 5.5 46.1 11.3C46.8 12.2 47.2 13.3 47.3 14.5C47.4 15.1 47.3 15.7 47.1 16.3C46.9 16.9 46.7 17.4 46.3 17.8C46 18.4 45.5 18.9 45.1 19.3C43.9 20.5 42.8 21.4 41.4 22.3C40.6 22.8 39.9 22.8 39.1 22.7C38.1 22.7 37.4 22.4 36.6 21.7C35 20.4 34.9 20.2 33.1 18.4C30.5 15.7 28.2 14.6 25.5 14.3C21.6 14 19.1 15.2 17.7 16.3C15.6 18 14.2 20.1 13.6 22.6C13.4 23.3 13.2 24.8 13.4 26C13.6 27.4 14.2 28.9 15.5 30.4C16.7 32 18.8 34.6 23.5 35.4C24.8 35.6 26.2 35.7 28.8 35.5C30 35.4 31.9 35.1 33.4 34.3C35.6 33.2 37.6 31.7 39.4 30C41.4 28.3 43.3 26.4 45.1 24.5C47.1 22.2 49.1 20 51.1 17.7C53.1 15.4 55.3 13.1 57.5 11C59.9 8.8 62.5 6.8 65.2 5.2C67.3 3.9 69.5 2.8 71.8 2C73.5 1.5 75.2 1.1 76.9 0.9C78.8 0.7 80.6 0.8 82.4 1C88.4 1.8 93.9 5.1 97.1 8.7C99.9 11.8 101.8 15.3 102.6 19.4C103.3 23.1 102.9 26.6 101.5 30.1C100.5 32.8 98.8 35.3 96.6 37.3C94.1 39.8 91.2 41.6 87.8 42.6C86.2 43.1 84.6 43.4 83 43.5C82.6 43.5 82.3 43.5 81.9 43.5C80.8 43.6 79.7 43.5 78.6 43.3C75.6 42.9 72.7 41.9 70.1 40.4C67.6 38.9 65.4 37 63.6 34.7C63.2 34.2 62.9 33.7 62.6 33.2C62.5 33.1 62.4 33 62.4 32.8Z"/>
+    </svg>
+    <span data-i18n="hero.scroll">inspiră · derulează în jos</span>
+  </button>
+</header>
+
+<!-- ==================== MAIN ==================== -->
+<main>
+  <!-- ==================== ABOUT ==================== -->
+  <section class="section-pad" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <div class="eyebrow" data-i18n="about.eyebrow">Shala noastră</div>
+          <div class="script-lead" data-i18n="about.lead">Paradisul nu trebuie să fie departe.</div>
+          <h2 data-i18n="about.title">Un loc numit acasă, nu doar un studio de yoga</h2>
+          <p class="lede" data-i18n="about.p1">Yoga Shala Shangri La este o sală de practică plină de lumină, cu rogojini de paie sub tălpi, pereți crem și un gong mare care veghează asupra spațiului. Aici, yoga nu este o demonstrație — este o întoarcere acasă. Grupele sunt mici, iar clasele sunt personale, ghidate cu grijă pentru locul în care te afli <em>tu</em> astăzi: respirația ta, corpul tău, anotimpul vieții tale.</p>
+          <p class="lede" style="margin-top:1rem;" data-i18n="about.p2">Fie că vii cu trupul înțepenit după birou, cu mintea agitată sau doar din curiozitate, vei găsi o practică ce te întâmpină cu blândețe — Hatha Yoga pentru mișcare și respirație, iar sunetul pentru a te elibera complet.</p>
+        </div>
+        <img class="about-photo" src="assets/shala-interior.webp" width="1000" height="1250" data-i18n-alt="about.photo" alt="Sala de yoga Yoga Shala Shangri La: gong mare, boluri cântătoare și saltele mov în lumina soarelui" loading="lazy">
+      </div>
+
+      <div class="why-cards">
+        <div class="why-card">
+          <img class="glyph" src="assets/logo.png" alt="">
+          <h3 data-i18n="why.1.title">Grupuri mici, atenție reală</h3>
+          <p data-i18n="why.1.text">În grupuri restrânse, profesorul chiar te vede — alinierea, respirația, starea. Ajustările sunt personale, niciodată după șablon.</p>
+        </div>
+        <div class="why-card">
+          <svg class="glyph" viewBox="0 0 100 100" style="color:var(--brass)">
+            <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="6"/>
+            <circle cx="50" cy="50" r="14" fill="none" stroke="currentColor" stroke-width="5"/>
+            <circle cx="50" cy="50" r="3.5" fill="currentColor"/>
+          </svg>
+          <h3 data-i18n="why.2.title">Orice corp, orice nivel</h3>
+          <p data-i18n="why.2.text">Începătorii sunt oaspeții preferați ai shalei. Accesoriile, răbdarea și variațiile jucăușe fac ca fiecare postură să devină a ta.</p>
+        </div>
+        <div class="why-card">
+          <svg class="glyph" viewBox="0 0 100 100" style="color:var(--brass)">
+            <ellipse cx="50" cy="62" rx="30" ry="16" fill="none" stroke="currentColor" stroke-width="6"/>
+            <path d="M20 62 Q50 40 80 62" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <path d="M30 30 q4 -8 8 0 M46 24 q4 -8 8 0 M62 30 q4 -8 8 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <h3 data-i18n="why.3.title">Sunetul ca leac</h3>
+          <p data-i18n="why.3.text">Băile de gong și bolurile Peter Hess® poartă sistemul nervos într-o odihnă profundă — acel fel de liniște pe care somnul îl uită uneori.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SOUND AND STILLNESS ==================== -->
+  <section class="dark section-pad" id="sound">
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--brass-light)" data-i18n="sound.eyebrow">Sunet și liniște</div>
+      <div class="script-lead" data-i18n="sound.lead">Închide ochii. Acum ascultă cu tot corpul.</div>
+      <h2 data-i18n="sound.title">Gongul și bolurile Peter Hess®</h2>
+      <p class="lede" data-i18n="sound.p1">În inima shalei se află un gong mare. În timpul unei băi de gong, pur și simplu te întinzi, sub o pătură, în timp ce valuri de armonice străbat încăperea — gândurile se liniștesc, respirația se adâncește, corpul își amintește cum să se odihnească. Alături de el se află bolurile terapeutice Peter Hess®, fiecare acordat să rezoneze cu o altă zonă a corpului.</p>
+
+      <div class="gong-stage">
+        <div>
+          <div class="gong-holder">
+            <div class="gong-svg" id="gong" role="button" tabindex="0" data-i18n-aria-label="sound.gongLabel" aria-label="Lovește gongul">
+            <!-- layer 1: the stand and the mallets, always still -->
+            <svg viewBox="0 0 326 290" aria-hidden="true">
+              <!-- the shala's gong, drawn after the photo at the top of the page -->
+              <!-- slanted posts and their feet -->
+              <path fill="#C68644" d="M46 30H61L49.5 282H30Z M280 30H265L276.5 282H296Z"/>
+              <path fill="#A96C31" d="M57 30H61L49.5 282H45Z M269 30H265L276.5 282H281Z"/>
+              <path fill="#B97838" d="M36 240H43.5L41.5 282H20V272Q32 267 34.5 253Z M290 240H282.5L284.5 282H306V272Q294 267 291.5 253Z"/>
+              <!-- straight beam -->
+              <rect x="20" y="51.5" width="286" height="15" rx="1.5" fill="#D0904B"/>
+              <path fill="#A96C31" d="M20 63H306V65A1.5 1.5 0 0 1 304.5 66.5H21.5A1.5 1.5 0 0 1 20 65Z"/>
+              <!-- curved double beam -->
+              <path fill="#B97838" d="M16.5 16Q163 34 309.5 16L309 25Q308 28.5 304 29Q163 42 22 29Q18 28.5 17 25Z"/>
+              <path fill="#D9994F" d="M6 4Q163 22 320 4L319 10Q317 16 309.5 17Q163 35 16.5 17Q9 16 7 10Z"/>
+              <!-- wood grain -->
+              <path fill="none" stroke="#A96C31" stroke-width="1" stroke-linecap="round" opacity=".7" d="M30 12.5Q80 19 128 20.5M190 21Q250 18.5 292 12.5M44 57Q90 54.5 140 57.5M200 56.5Q240 59 284 56M48 95L43.5 185M278 100L282 178"/>
+              <!-- mallets resting on the floor -->
+              <g id="mallets">
+                <path fill="none" stroke="#D9A866" stroke-width="3.2" stroke-linecap="round" d="M112 281L133 270M130 281.5L155 270M152 281.5L178 270M168 282L197 269"/>
+                <g fill="#7A5D5A"><circle cx="135.5" cy="268.5" r="7"/><circle cx="157.5" cy="268.5" r="6.8"/><circle cx="180.5" cy="269" r="5.2"/><circle cx="200" cy="267" r="8.5"/></g>
+                <g fill="#9A7B76"><circle cx="133.5" cy="266" r="2.6"/><circle cx="155.5" cy="266" r="2.5"/><circle cx="179" cy="267.2" r="1.9"/><circle cx="197.5" cy="264" r="3.2"/></g>
+              </g>
+            </svg>
+            <!-- layer 2: the gong and its hanging frame; this one swings -->
+            <svg class="gong-disc" id="gongDisc" viewBox="0 0 326 290" aria-hidden="true">
+                <path fill="none" stroke="#17100F" stroke-width="2.2" stroke-linejoin="round" d="M123.5 104V69H202.5V104"/>
+                <circle class="rim" cx="163" cy="170.5" r="79" fill="#2A2422"/>
+                <circle cx="163" cy="170.5" r="62" fill="#CB9540"/>
+                <!-- light playing on the hammered brass -->
+                <path fill="#EBC777" opacity=".75" d="M163 170.5L103.3 153.7A62 62 0 0 1 118.4 127.4Z M163 170.5L224.5 178A62 62 0 0 1 210.5 210.4Z"/>
+                <path fill="#A8702A" opacity=".5" d="M163 170.5L139.8 113A62 62 0 0 1 184.2 112.2Z M163 170.5L186.2 228A62 62 0 0 1 141.8 228.8Z"/>
+                <path fill="#F6DFA4" opacity=".7" d="M163 170.5L193 116.2A62 62 0 0 1 200.3 121Z"/>
+                <path fill="none" stroke="#8C5C20" stroke-width="1.3" stroke-linecap="round" opacity=".55" d="M116 176q4 3 8 1M121 192q4 2 7-1M131 205q3 3 7 1M134 140q3-4 7-3M197 146q4 0 6 4M205 163q4 1 5 5M190 200q4-1 6-5M150 122q4-2 8-1M170 217q4 1 8-1M127 158q3-3 7-2M192 183q4 1 7-1M155 212q-4 0-6-2"/>
+                <circle cx="163" cy="170.5" r="62" fill="none" stroke="#8C5C20" stroke-width="1.6"/>
+                <circle cx="163" cy="170.5" r="18.5" fill="#2A2422"/>
+            </svg>
+            <!-- layer 3: the mallet that strikes the gong -->
+            <svg class="gong-mallet" viewBox="0 0 326 290" aria-hidden="true">
+              <path fill="none" stroke="#D9A866" stroke-width="5.4" stroke-linecap="round" d="M192 199.5L239.5 242"/>
+              <circle cx="191.5" cy="199" r="15" fill="#7A5D5A"/>
+              <circle cx="187" cy="194" r="5.4" fill="#9A7B76"/>
+            </svg>
+            </div>
+          </div>
+          <div class="gong-hint" data-i18n="sound.gongHint">atinge gongul — hai, chiar sună ✨</div>
+        </div>
+        <div>
+          <h3 style="font-size:1.75rem;color:var(--brass-light);margin-bottom:.8rem;" data-i18n="sound.journeyTitle">Cum se simte o călătorie sonoră</h3>
+          <p class="lede" data-i18n="sound.journey1">Ajungi, te întinzi și nu faci absolut nimic — iar asta este toată practica. Gongul creează valuri lente de sunet; bolurile sunt așezate pe corp și în jurul lui, iar vibrația lor se simte la fel de mult pe cât se aude. Cei mai mulți descriu ora de după drept „cea mai profundă odihnă din ultimii ani”.</p>
+          <p class="lede" style="margin-top:1rem;" data-i18n="sound.journey2">Călătoriile sonore au loc în fiecare lună — le găsești marcate cu auriu în programul de mai jos. Nu ai nevoie de experiență. Păturile sunt asigurate. Sforăitul se iartă.</p>
+        </div>
+      </div>
+
+      <!-- bowls -->
+      <div style="margin-top:3.5rem;text-align:center;">
+        <div class="script-lead" data-i18n="sound.bowlsLead">…sau cântă chiar tu la boluri</div>
+        <div class="bowls-row" id="bowlsRow"></div>
+        <button class="btn btn-ghost bath-btn" id="bathBtn" data-i18n="bath.start">▶ mini baie de sunete de un minut</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BREATH INTERLUDE ==================== -->
+  <section class="breath section-pad" id="breathe">
+    <div class="wrap">
+      <div class="eyebrow" style="justify-content:center;" data-i18n="breath.eyebrow">O invitație</div>
+      <h2 data-i18n="breath.title">Respiră o dată împreună cu noi</h2>
+      <p class="lede" style="margin:0 auto;" data-i18n="breath.text">Apasă pe cerc. Inspiră când se deschide, expiră când se liniștește. Atât — ai început deja să practici.</p>
+      <button class="breath-circle" id="breathCircle" data-i18n="breath.begin">începe</button>
+      <div class="breath-note" id="breathNote" data-i18n="breath.note">o singură respirație conștientă îți poate schimba toată ziua</div>
+    </div>
+  </section>
+
+  <!-- ==================== SCHEDULE ==================== -->
+  <section class="section-pad" id="schedule">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="sched.eyebrow">Ritm săptămânal</div>
+      <div class="script-lead" data-i18n="sched.lead">Vino așa cum ești. Pleacă puțin mai ușor.</div>
+      <h2 data-i18n="sched.title">Programul claselor</h2>
+      <div class="sched-grid">
+        <div class="day-card"><h3 data-i18n="day.tue">Marți</h3>
+          <div class="class"><span class="t">19:00</span><span class="n" data-i18n="class.hathaSound">Slow Hatha Yoga + Călătorie sonoră</span></div>
+        </div>
+        <div class="day-card"><h3 data-i18n="day.wed">Miercuri</h3>
+          <div class="class"><span class="t">19:00</span><span class="n" data-i18n="class.hathaOnline">Slow Hatha Yoga (Online)</span></div>
+        </div>
+        <div class="day-card"><h3 data-i18n="day.thu">Joi</h3>
+          <div class="class"><span class="t">19:00</span><span class="n" data-i18n="class.hathaSound">Slow Hatha Yoga + Călătorie sonoră</span></div>
+        </div>
+        <div class="day-card"><h3 data-i18n="day.sat">Sâmbătă</h3>
+          <div class="class special"><span class="t">19:30</span><span class="n" data-i18n="class.soundBath">✦ Baie de sunete lunară (Gong + Boluri Peter Hess®)</span></div>
+        </div>
+      </div>
+      <p class="sched-note" data-i18n="sched.note">Îți recomandăm să rezervi, locurile sunt puține. La prima vizită, te rugăm să ajungi cu 10 minute mai devreme.</p>
+    </div>
+  </section>
+
+  <!-- ==================== PRICES ==================== -->
+  <!-- when a price changes: change the number here and in the "business details for Google" at the top of this file -->
+  <section class="section-pad" id="prices">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="price.eyebrow">Alege ritmul tău</div>
+      <h2 data-i18n="price.title">Tarife</h2>
+      <div class="price-grid">
+        <div class="day-card price-card price-main"><h3 data-i18n="price.yoga">Clase Yoga</h3>
+          <ul>
+            <li><span class="n"><b data-i18n="price.first">Prima intrare (membru&nbsp;nou)</b></span><span class="p free" data-i18n="price.free">gratuit</span></li>
+            <li><span class="n"><b data-i18n="price.single">1 intrare</b></span><span class="p">50 Ron</span></li>
+            <li><span class="n"><b data-i18n="price.four">Abonament 4&nbsp;intrări/lună</b></span><span class="p">160 Ron</span></li>
+            <li><span class="n"><b data-i18n="price.eight">Abonament 8&nbsp;intrări/lună</b></span><span class="p">265 Ron</span></li>
+          </ul>
+        </div>
+        <div class="day-card price-card"><h3 data-i18n="price.sound">Sesiuni Sonoterapie</h3>
+          <ul>
+            <li><span class="n"><b data-i18n="price.bath">Baie sonoră</b></span><span class="p">80 Ron</span></li>
+            <li><span class="n"><b data-i18n="price.massage">Masaj sonor (individual)</b></span><span class="p">150 Ron</span></li>
+          </ul>
+        </div>
+        <div class="day-card price-card"><h3 data-i18n="price.discounts">Reduceri</h3>
+          <ul>
+            <li><span class="n"><b data-i18n="price.student">Student/<wbr>Pensionar</b></span><span class="p" data-i18n="price.off">20% discount</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VISIT ==================== -->
+  <section class="section-pad" id="visit" style="background:var(--sand);">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="visit.eyebrow">Găsește drumul spre casă</div>
+      <h2 data-i18n="visit.title">Vizitează shala</h2>
+      <div class="visit-grid">
+        <div class="visit-card">
+          <div class="line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--brass-light)" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <div><strong>Yoga Shala Shangri La</strong><br>Str. Daliei Nr. 7<br>307288 Rudicica<br>(Timișoara, Zona Buziașului)</div>
+          </div>
+          <div class="line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--brass-light)" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div data-i18n="visit.doors">Ușile se deschid cu 15 minute înainte de clasă.<br>Saltelele și accesoriile de yoga sunt asigurate.</div>
+          </div>
+          <div class="line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--brass-light)" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+            <div data-i18n="visit.parking">Parcare privată gratuită;<br>suport pentru biciclete la intrare.</div>
+          </div>
+        </div>
+        <div class="map-frame">
+          <iframe data-i18n-title="visit.map" title="Harta către Yoga Shala Shangri La"
+            src="https://www.google.com/maps?q=YogaShala+Shangri+La%2C+Str.+Daliei+7%2C+307288+Rudicica&z=14&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="section-pad" id="contact">
+    <div class="wrap" style="text-align:center;">
+      <div class="eyebrow" style="justify-content:center;" data-i18n="contact.eyebrow">Salută-ne</div>
+      <div class="script-lead" data-i18n="contact.lead">Ceainicul e pe foc. Salteaua te așteaptă.</div>
+      <h2 data-i18n="contact.title">Contact</h2>
+      <p class="lede" style="margin:0 auto;max-width:none;" data-i18n="contact.text">Întrebări despre clase, ședințe private sau rezervarea unei călătorii sonore pentru tine?<br>Scrie-ne — îți va răspunde mereu un om, niciodată un robot.</p>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:yogashala.shangrila@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <div class="label">Email</div>
+          <div class="value">yogashala.shangrila<wbr>@gmail.com</div>
+        </a>
+        <a class="contact-card" href="tel:+40743011787">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          <div class="label" data-i18n="contact.phone">Tel. / WhatsApp</div>
+          <div class="value">+40 743 011 787</div>
+        </a>
+        <a class="contact-card" href="https://www.instagram.com/yogashala.shangrila" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="var(--plum)"/></svg>
+          <div class="label">Instagram</div>
+          <div class="value">@yogashala.shangrila</div>
+        </a>
+        <a class="contact-card" href="https://www.facebook.com/yogashala.shangrila" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="1.7" stroke-linejoin="round"><path d="M14 21v-7h3l.6-3.5H14V8.3c0-1.1.5-1.8 1.9-1.8h1.8V3.3A15 15 0 0 0 15.2 3C12.4 3 10.500 4.700 10.500 7.800v2.700H7.500V14h3v7z"/></svg>
+          <div class="label">Facebook</div>
+          <div class="value">yogashala.shangrila</div>
+        </a>
+        <a class="contact-card" href="https://www.youtube.com/@YogaShalaShangriLa" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="var(--plum)"/></svg>
+          <div class="label">YouTube</div>
+          <div class="value">@YogaShalaShangriLa</div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <img class="f-logo" src="assets/logo-white.png" alt="">
+  <div class="f-script" data-i18n="footer.script">Bine ai venit acasă… în paradisul din tine ♡</div>
+  <small data-i18n="footer.small">© 2026 Yoga Shala Shangri La · Timișoara · toate corpurile, toate respirațiile sunt binevenite</small>
+</footer>
+
+<!-- ==================== FLOATING NEXT-BREATH ==================== -->
+<button class="next-breath" id="nextBreath" data-i18n-aria-label="next.tip" aria-label="mergi la secțiunea următoare">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true">
+    <circle class="bg" cx="31" cy="31" r="28"/>
+    <circle class="fg" id="ringFg" cx="31" cy="31" r="28" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  </svg>
+  <img class="mini" src="assets/logo.png" alt="" aria-hidden="true">
+  <span class="tip" data-i18n="next.tip">mergi la secțiunea următoare</span>
+</button>
+
+<script src="translations.js"></script>
+<script src="common.js"></script>
+<script src="scripts.js"></script>
+</body>
+</html>
