@@ -28,6 +28,7 @@ const EN = {
   'nav.menu': 'Open menu',
 
   /* top of the page */
+  'hero.topic': 'Yoga and sound baths with singing bowls and gong in Timișoara',
   'hero.tagline': 'Welcome home… to the paradise within. A small, warm shala where breath, movement and sound meet.',
   'hero.schedule': 'See the schedule',
   'hero.gong': 'Ring the gong',
