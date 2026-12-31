@@ -2,7 +2,7 @@
    YOGA SHALA SHANGRI LA — translations.js
 
    ✏️  HOW TO EDIT THE TEXTS
-   - ROMANIAN → edit directly in index.html (or alexandra-mazilu.html).
+   - ROMANIAN → edit directly in index.html (or about-us.html).
    - ENGLISH  → edit here, in the EN list below.
    Each text in index.html has a label such as data-i18n="nav.about";
    the English version is the line here with the same label.
@@ -48,9 +48,12 @@ const EN = {
   'why.3.title': 'Sound as medicine',
   'why.3.text': 'Gong baths and Peter Hess® singing bowls carry the nervous system into deep rest — the kind of stillness sleep sometimes forgets.',
 
-  /* alexandra-mazilu.html */
-  'teacher.meta.title': 'Alexandra Mazilu, yoga teacher in Timișoara | Yoga Shala Shangri La',
-  'teacher.meta.description': 'Alexandra Mazilu, certified yoga instructor (200 RYT) and Peter Hess® Sound Massage Practitioner, teaches Hatha Yoga and shares sound practices at Yoga Shala Shangri La, in Timișoara.',
+  /* about-us.html */
+  'aboutus.meta.title': 'Yoga teachers Alexandra Mazilu and Sorin Fițu | Yoga Shala Shangri La',
+  'aboutus.meta.description': 'Meet Alexandra Mazilu and Sorin Fițu, the yoga teachers at Yoga Shala Shangri La, in Timișoara.',
+  'aboutus.title': 'Our yoga teachers',
+
+  /* about-us.html: Alexandra */
   'teacher.eyebrow': 'Meet your teacher',
   'teacher.lead': 'Love brought me to yoga. The practice made me stay.',
   'teacher.p1': 'My journey with yoga has been a natural, organic one, just like the spirit of yoga itself. I have been practising yoga privately since 2007, and in times of hardship it has been my rock.',
@@ -63,6 +66,20 @@ const EN = {
   'teacher.f3.text': 'Sound Massage Practitioner, since 2025',
   'teacher.f4': 'Sound baths',
   'teacher.f4.text': 'facilitator, since 2025',
+
+  /* about-us.html: Sorin (temporary text, to be replaced with his own description) */
+  'sorin.eyebrow': 'Meet your teacher',
+  'sorin.lead': 'On the mat I learned to listen. The rest followed.',
+  'sorin.p1': 'I have been practising yoga privately since 1998. What began as curiosity has become, year after year, the place I return to when I need to breathe, gather myself and see things more clearly.',
+  'sorin.p2': 'In my professional life I am a trainer and coach, with vast experience organising personal development and team building programmes for companies. Working with people, I have seen the same thing many times: change begins when we pause for a moment and truly listen to ourselves.',
+  'sorin.p3': 'At the shala I bring these two worlds together: the patience of the practice and the joy of working with a group. I want everyone to feel seen, to explore at their own pace and to go home with something that helps them beyond the mat too.',
+  'sorin.sign': 'Warmly, Sorin',
+  'sorin.f1': 'Since 1998',
+  'sorin.f1.text': 'personal yoga practice',
+  'sorin.f2.text': 'with vast experience working with people',
+  'sorin.f3': 'Personal development',
+  'sorin.f3.text': 'programmes for companies',
+  'sorin.f4.text': 'programmes for companies',
 
   /* sound and stillness */
   'sound.eyebrow': 'Sound &amp; stillness',

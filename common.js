@@ -1,6 +1,6 @@
 /* ============================================================
    YOGA SHALA SHANGRI LA — common.js
-   Shared by index.html and alexandra-mazilu.html:
+   Shared by index.html and about-us.html:
    the RO / EN switch and the menu. Load it after translations.js.
    ============================================================ */
 /* ---------- Language (texts live in the .html pages + translations.js) ---------- */
