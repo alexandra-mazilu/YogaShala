@@ -137,7 +137,7 @@ const EN = {
   'day.wed': 'Wednesday',
   'day.thu': 'Thursday',
   'day.sat': 'Saturday',
-  'class.hathaSound': 'Slow Hatha Yoga + Sound Journey',
+  'class.hathaSound': 'Slow Hatha Yoga + Mini Sound Bath',
   'class.hathaOnline': 'Slow Hatha Yoga (Online)',
   'class.soundBath': '✦ Monthly Sound Bath (Gong + Peter Hess® Bowls)',
   'sched.note': 'Booking recommended, spaces are cosy. Please arrive 10 minutes early for your first visit.',
