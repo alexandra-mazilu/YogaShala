@@ -4,7 +4,7 @@
    the RO / EN switch and the menu. Load it after translations.js.
    ============================================================ */
 /* ---------- Language (texts live in the .html pages + translations.js) ---------- */
-const I18N_ATTRS = ['content', 'aria-label', 'title', 'alt'];   // data-i18n-<attr>="key"
+const I18N_ATTRS = ['content', 'aria-label', 'title', 'alt', 'href'];   // data-i18n-<attr>="key"
 const langButtons = document.querySelectorAll('.lang-switch button');
 let lang = 'ro';
 

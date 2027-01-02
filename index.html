@@ -15,6 +15,8 @@
                 listing name + address, with "+" for spaces and "%2C" for commas)
   3. EMAIL    → search "namaste@yogashala.ro" (3 places: card, mailto link, Google info)
   4. PHONE    → search "+40 743"           (and the tel:+40743011787 link)
+                The WhatsApp booking buttons use the same number: search "wa.me"
+                here (5 places), in the other two pages (2 each) and in translations.js (2)
   5. SCHEDULE → search "sched-grid"        (edit times/class names freely)
   6. SOCIALS  → search "instagram", "facebook" or "youtube"
 
@@ -81,8 +83,8 @@
   ]
 }
 </script>
-<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="icon" href="favicon.ico?v=5" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=5">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" type="image/webp" href="assets/hero-shala.webp" media="(min-width:641px)">
 <link rel="preload" as="image" type="image/webp" href="assets/hero-shala-small.webp" media="(max-width:640px)">
@@ -113,7 +115,9 @@
     <li><a href="/grija-de-mine" hreflang="ro" data-i18n="nav.care">Grijă de mine</a></li>
     <li><a href="#visit" data-i18n="nav.visit">Cum ajungi</a></li>
     <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    <li class="menu-book"><a class="btn btn-brass" href="https://wa.me/40743011787?text=Bun%C4%83%21%20A%C8%99%20vrea%20s%C4%83%20rezerv%20un%20loc%20la%20shala%2C%20%C3%AEn%20ziua%20de%20" data-i18n-href="book.place.link" target="_blank" rel="noopener" data-i18n-aria-label="book.place" aria-label="Rezervă un loc via WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M8.6 7.4h1.5l.9 2.2-1 1a6 6 0 0 0 3.4 3.3l1-1 2.1.9v1.500c0 .8-.7 1.300-1.500 1.200A8.200 8.200 0 0 1 7.300 9c-.1-.8.5-1.600 1.300-1.600z"/></svg><span data-i18n="book.short">Rezervă</span></a></li>
   </ul>
+  <a class="btn btn-brass nav-book" href="https://wa.me/40743011787?text=Bun%C4%83%21%20A%C8%99%20vrea%20s%C4%83%20rezerv%20un%20loc%20la%20shala%2C%20%C3%AEn%20ziua%20de%20" data-i18n-href="book.place.link" target="_blank" rel="noopener" data-i18n-aria-label="book.place" aria-label="Rezervă un loc via WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M8.6 7.4h1.5l.9 2.2-1 1a6 6 0 0 0 3.4 3.3l1-1 2.1.9v1.500c0 .8-.7 1.300-1.500 1.200A8.200 8.200 0 0 1 7.300 9c-.1-.8.5-1.600 1.300-1.600z"/></svg><span data-i18n="book.short">Rezervă</span></a>
   <div class="lang-switch" role="group" aria-label="Limba / Language">
     <button type="button" data-lang="ro" lang="ro" aria-label="Română" aria-pressed="true">
       <svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#002B7F" d="M0 0h10v20H0z"/><path fill="#FCD116" d="M10 0h10v20H10z"/><path fill="#CE1126" d="M20 0h10v20H20z"/></svg>
@@ -139,14 +143,15 @@
   </h1>
   <p class="tagline" data-i18n="hero.tagline">Bine ai venit acasă… în paradisul din tine. O shala mică și primitoare, unde respirația, mișcarea și sunetul se întâlnesc.</p>
   <div class="hero-cta">
-    <a class="btn btn-brass" href="#schedule" data-i18n="hero.schedule">Vezi programul</a>
+    <a class="btn btn-ghost" href="#schedule" data-i18n="hero.schedule">Vezi programul</a>
     <a class="btn btn-ghost" href="#sound" data-i18n="hero.gong">Ascultă gongul</a>
+    <a class="btn btn-brass btn-wa" href="https://wa.me/40743011787?text=Bun%C4%83%21%20A%C8%99%20vrea%20s%C4%83%20vin%20la%20prima%20clas%C4%83%20de%20yoga%20gratuit%C4%83.%20Mai%20sunt%20locuri%20s%C4%83pt%C4%83m%C3%A2na%20aceasta%3F" data-i18n-href="book.free.link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M8.6 7.4h1.5l.9 2.2-1 1a6 6 0 0 0 3.4 3.3l1-1 2.1.9v1.500c0 .8-.7 1.300-1.500 1.200A8.200 8.200 0 0 1 7.300 9c-.1-.8.5-1.600 1.300-1.600z"/></svg><span data-i18n="book.free">Rezervă prima clasă gratuită</span></a>
   </div>
   <button class="scroll-cue" id="scrollCue" data-i18n-aria-label="hero.scrollLabel" aria-label="Derulează în jos">
-    <!-- the infinity from the logo; the "brush" line uncovers it, stroke by stroke -->
-    <svg viewBox="0 0 104 47" aria-hidden="true">
-      <mask id="cueBrush" maskUnits="userSpaceOnUse" x="-5" y="-5" width="114" height="57"><path class="brush" pathLength="1" d="M44.8 20.8C44.2 20.1 42.7 18.2 41.0 16.6C39.4 14.9 37.7 12.4 35.0 11.0C32.4 9.5 28.8 7.4 25.0 7.8C21.2 8.1 15.2 10.0 12.2 13.0C9.2 15.9 7.1 21.6 7.0 25.4C7.0 29.2 9.0 33.2 11.8 35.8C14.7 38.3 20.4 40.1 24.2 40.6C28.1 41.0 31.8 40.0 35.0 38.6C38.3 37.2 41.2 34.5 43.8 32.2C46.4 29.8 48.4 27.0 50.6 24.6C52.9 22.1 54.9 19.8 57.4 17.4C60.0 15.0 62.5 12.2 65.8 10.2C69.2 8.2 72.8 5.2 77.4 5.4C82.1 5.6 90.2 8.2 93.8 11.4C97.5 14.5 99.2 20.4 99.4 24.2C99.7 28.0 98.5 31.2 95.4 34.2C92.4 37.1 85.4 41.1 81.0 41.8C76.6 42.4 72.3 39.8 69.0 38.2C65.8 36.5 62.7 32.8 61.4 31.8"/></mask>
-      <path class="infinity" mask="url(#cueBrush)" d="M62.4 32.8C62.6 32.9 62.7 33 62.8 33.1C64.1 34.3 65.5 35.5 67 36.4C69.2 37.8 71.4 38.8 73.9 39.4C75.9 40 78 40.1 80.1 39.9C81.3 39.8 82.5 39.7 83.7 39.3C88.6 37.8 92.3 34.9 94.7 30.4C95.4 29.1 95.9 27.6 96.1 26.1C96.4 24.3 96.2 22.6 95.8 20.9C95.1 18.4 93.8 16.3 92 14.4C89.5 11.8 86.4 10.2 82.8 9.5C81.3 9.2 79.7 9.1 78.1 9.4C76.4 9.6 74.8 10.1 73.3 10.8C71.1 11.8 69.1 13.1 67.3 14.6C64.7 16.6 62.4 18.9 60.2 21.3C58.3 23.3 56.6 25.5 54.8 27.7C52.3 30.7 49.7 33.5 46.9 36.1C43.8 39 40.4 41.4 36.6 43.3C34.6 44.2 32.6 45 30.4 45.5C28.5 45.9 26.6 46.1 24.7 46C21 45.9 17.4 44.9 14.1 43.2C13.4 42.8 12.7 42.4 12 42C7.4 39.3 4 35.4 2.1 30.4C1.4 28.8 1 27.1 0.9 25.4C0.3 19.6 1.9 14.4 5.7 10C9.3 5.8 13.8 3.1 19.1 1.8C21 1.3 22.9 1.1 24.8 1.1C32.8 1.1 42.2 5.5 46.1 11.3C46.8 12.2 47.2 13.3 47.3 14.5C47.4 15.1 47.3 15.7 47.1 16.3C46.9 16.9 46.7 17.4 46.3 17.8C46 18.4 45.5 18.9 45.1 19.3C43.9 20.5 42.8 21.4 41.4 22.3C40.6 22.8 39.9 22.8 39.1 22.7C38.1 22.7 37.4 22.4 36.6 21.7C35 20.4 34.9 20.2 33.1 18.4C30.5 15.7 28.2 14.6 25.5 14.3C21.6 14 19.1 15.2 17.7 16.3C15.6 18 14.2 20.1 13.6 22.6C13.4 23.3 13.2 24.8 13.4 26C13.6 27.4 14.2 28.9 15.5 30.4C16.7 32 18.8 34.6 23.5 35.4C24.8 35.6 26.2 35.7 28.8 35.5C30 35.4 31.9 35.1 33.4 34.3C35.6 33.2 37.6 31.7 39.4 30C41.4 28.3 43.3 26.4 45.1 24.5C47.1 22.2 49.1 20 51.1 17.7C53.1 15.4 55.3 13.1 57.5 11C59.9 8.8 62.5 6.8 65.2 5.2C67.3 3.9 69.5 2.8 71.8 2C73.5 1.5 75.2 1.1 76.9 0.9C78.8 0.7 80.6 0.8 82.4 1C88.4 1.8 93.9 5.1 97.1 8.7C99.9 11.8 101.8 15.3 102.6 19.4C103.3 23.1 102.9 26.6 101.5 30.1C100.5 32.8 98.8 35.3 96.6 37.3C94.1 39.8 91.2 41.6 87.8 42.6C86.2 43.1 84.6 43.4 83 43.5C82.6 43.5 82.3 43.5 81.9 43.5C80.8 43.6 79.7 43.5 78.6 43.3C75.6 42.9 72.7 41.9 70.1 40.4C67.6 38.9 65.4 37 63.6 34.7C63.2 34.2 62.9 33.7 62.6 33.2C62.5 33.1 62.4 33 62.4 32.8Z"/>
+    <!-- the infinity sign; the "brush" line uncovers it, stroke by stroke, starting from the middle -->
+    <svg viewBox="2.5 6.5 215 67" aria-hidden="true">
+      <mask id="cueBrush" maskUnits="userSpaceOnUse" x="-2" y="2" width="224" height="76"><path class="brush" pathLength="1" d="M110 40C128.2 23.2 153 10.5 175 10.5C198 10.5 214.7 23.7 214.7 40C214.7 56.3 198 69.5 175 69.5C153 69.5 128.2 56.8 110 40C91.8 23.2 67 10.5 45 10.5C22 10.5 5.3 23.7 5.3 40C5.3 56.3 22 69.5 45 69.5C67 69.5 91.8 56.8 110 40"/></mask>
+      <path class="infinity" mask="url(#cueBrush)" d="M111.2 41.3C117.2 35.6 124.1 31 131.3 26.9C138.4 22.8 145.9 19.4 153.3 17C160.7 14.6 167.8 13.2 175 13C182.2 12.9 189 14.2 194.7 16.5C200.3 18.8 204.9 22.2 208.1 26.2C211.3 30.2 213.2 35 213.1 40C213 45 210.9 49.6 207.7 53.5C204.5 57.4 200 60.7 194.4 63C188.9 65.3 182.1 66.7 175 66.6C167.9 66.5 160.7 65 153.4 62.7C146 60.3 138.6 56.9 131.4 52.9C124.2 48.8 117.3 44.3 111.2 38.7C105 33.2 98.4 27.5 91.2 22.8C84 18.2 76.3 14.4 68.4 11.8C60.6 9.2 52.8 7.8 45 8C37.2 8.1 29.8 9.8 23.6 12.6C17.5 15.4 12.5 19.3 9.1 24C5.6 28.7 3.8 34.2 3.7 40C3.6 45.8 5.3 51.4 8.7 56.2C12.1 61.1 17.2 65.1 23.4 67.9C29.6 70.8 37.1 72.3 45 72.4C52.9 72.5 60.7 71.1 68.5 68.5C76.4 65.9 84.1 62 91.3 57.4C98.5 52.7 105.1 46.9 111.2 41.3ZM108.8 38.7C102.7 44.3 95.8 48.8 88.6 52.9C81.4 56.9 74 60.3 66.6 62.7C59.3 65 52.1 66.5 45 66.6C37.9 66.7 31.1 65.3 25.6 63C20 60.7 15.5 57.4 12.3 53.5C9.1 49.6 7 45 6.9 40C6.8 35 8.7 30.2 11.9 26.2C15.1 22.2 19.7 18.8 25.3 16.5C31 14.2 37.8 12.9 45 13C52.2 13.2 59.3 14.6 66.7 17C74.1 19.4 81.6 22.8 88.7 26.9C95.9 31 102.8 35.6 108.8 41.3C114.9 46.9 121.5 52.7 128.7 57.4C135.9 62 143.6 65.9 151.5 68.5C159.3 71.1 167.1 72.5 175 72.4C182.9 72.3 190.4 70.8 196.6 67.9C202.8 65.1 207.9 61.1 211.3 56.2C214.7 51.4 216.4 45.8 216.3 40C216.2 34.2 214.4 28.7 210.9 24C207.5 19.3 202.5 15.4 196.4 12.6C190.2 9.8 182.8 8.1 175 8C167.2 7.8 159.4 9.2 151.6 11.8C143.7 14.4 136 18.2 128.8 22.8C121.6 27.5 115 33.2 108.8 38.7Z"/>
     </svg>
     <span data-i18n="hero.scroll">inspiră · derulează în jos</span>
   </button>
@@ -301,6 +306,7 @@
         </div>
       </div>
       <p class="sched-note" data-i18n="sched.note">Îți recomandăm să rezervi, locurile sunt puține. La prima vizită, te rugăm să ajungi cu 10 minute mai devreme.</p>
+      <div class="book"><a class="btn btn-brass btn-wa" href="https://wa.me/40743011787?text=Bun%C4%83%21%20A%C8%99%20vrea%20s%C4%83%20rezerv%20un%20loc%20la%20shala%2C%20%C3%AEn%20ziua%20de%20" data-i18n-href="book.place.link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M8.6 7.4h1.5l.9 2.2-1 1a6 6 0 0 0 3.4 3.3l1-1 2.1.9v1.500c0 .8-.7 1.300-1.500 1.200A8.200 8.200 0 0 1 7.300 9c-.1-.8.5-1.600 1.300-1.600z"/></svg><span data-i18n="book.place">Rezervă un loc via WhatsApp</span></a></div>
     </div>
   </section>
 
@@ -331,6 +337,7 @@
           </ul>
         </div>
       </div>
+      <div class="book"><a class="btn btn-brass btn-wa" href="https://wa.me/40743011787?text=Bun%C4%83%21%20A%C8%99%20vrea%20s%C4%83%20vin%20la%20prima%20clas%C4%83%20de%20yoga%20gratuit%C4%83.%20Mai%20sunt%20locuri%20s%C4%83pt%C4%83m%C3%A2na%20aceasta%3F" data-i18n-href="book.free.link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M8.6 7.4h1.5l.9 2.2-1 1a6 6 0 0 0 3.4 3.3l1-1 2.1.9v1.500c0 .8-.7 1.300-1.500 1.200A8.200 8.200 0 0 1 7.300 9c-.1-.8.5-1.600 1.300-1.600z"/></svg><span data-i18n="book.free">Rezervă prima clasă gratuită</span></a></div>
     </div>
   </section>
 
@@ -405,7 +412,7 @@
 <footer>
   <img class="f-logo" src="assets/logo-white.png" alt="">
   <div class="f-script" data-i18n="footer.script">Bine ai venit acasă… în paradisul din tine ♡</div>
-  <small data-i18n="footer.small">© 2026 Yoga Shala Shangri La · Timișoara · toate corpurile, toate respirațiile sunt binevenite</small>
+  <small data-i18n="footer.small">© 2025–2027 Yoga Shala Shangri La · Timișoara · toate corpurile, toate respirațiile sunt binevenite</small>
 </footer>
 
 <!-- ==================== FLOATING NEXT-BREATH ==================== -->

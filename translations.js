@@ -30,6 +30,12 @@ const EN = {
   /* top of the page */
   'hero.topic': 'Yoga and sound baths with singing bowls and gong in Timișoara',
   'hero.tagline': 'Welcome home… to the paradise within. A small, warm shala where breath, movement and sound meet.',
+  // the WhatsApp booking buttons; the links carry the message that is already written for the visitor
+  'book.free': 'Book your free first class',
+  'book.free.link': 'https://wa.me/40743011787?text=Hello%21%20I%20would%20like%20to%20come%20to%20the%20free%20first%20yoga%20class.%20Are%20there%20any%20places%20left%20this%20week%3F',
+  'book.short': 'Book',
+  'book.place': 'Book a place via WhatsApp',
+  'book.place.link': 'https://wa.me/40743011787?text=Hello%21%20I%20would%20like%20to%20book%20a%20place%20at%20the%20shala%2C%20on%20',
   'hero.schedule': 'See the schedule',
   'hero.gong': 'Ring the gong',
   'hero.scroll': 'breathe in · scroll down',
@@ -174,7 +180,7 @@ const EN = {
 
   /* footer + round button */
   'footer.script': 'Welcome home… to the paradise within ♡',
-  'footer.small': '© 2026 Yoga Shala Shangri La · Timișoara · all bodies, all breaths welcome',
+  'footer.small': '© 2025–2027 Yoga Shala Shangri La · Timișoara · all bodies, all breaths welcome',
   'next.tip': 'Float to the next section',
 };
 
