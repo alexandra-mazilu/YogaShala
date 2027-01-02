@@ -54,14 +54,14 @@ h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;}
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:60;
   display:flex;align-items:center;justify-content:space-between;
-  padding:.9rem 2rem;
+  padding:14px 2rem;
   transition:background .4s,box-shadow .4s,padding .4s;
 }
 .nav.scrolled{
   background:rgba(251,245,233,.92);
   backdrop-filter:blur(10px);
   box-shadow:0 1px 0 rgba(123,33,89,.12);
-  padding:.55rem 2rem;
+  padding:9px 2rem;
 }
 .nav-brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;}
 .nav-brand > img{width:34px;height:auto;filter:brightness(0) invert(1);transition:filter .4s;}
@@ -164,8 +164,10 @@ h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;}
 .hero-cta{max-width:34rem;}
 /* short booking button in the top menu; on phones it sits inside the open menu */
 .nav .nav-book,.menu-book a{display:inline-flex;align-items:center;gap:.45rem;}
-.nav-book svg,.menu-book svg{width:19px;height:19px;flex:none;}
-.nav .nav-book{margin-left:1.2rem;padding:.55rem 1.1rem;font-size:.9rem;font-weight:700;letter-spacing:.07em;line-height:1.2;white-space:nowrap;box-shadow:none;}
+/* whole pixels here and in the menu height keep the icon and the text on the same line */
+.nav-book svg{width:18px;height:18px;flex:none;}
+.menu-book svg{width:19px;height:19px;flex:none;}
+.nav .nav-book{margin-left:1.2rem;padding:9px 1.1rem;font-size:.875rem;font-weight:700;letter-spacing:.07em;line-height:18px;white-space:nowrap;box-shadow:none;}
 .nav-book ~ .lang-switch{margin-left:1rem;}
 .menu-book{display:none;}
 
@@ -468,7 +470,7 @@ footer small{display:block;margin-top:1.6rem;font-size:.95rem;letter-spacing:.04
   .nav-brand .word{width:180px;}
   .nav-links{gap:.85rem;}
   .nav-links a{font-size:.88rem;letter-spacing:.04em;}
-  .nav .nav-book{margin-left:1rem;padding:.5rem .95rem;}
+  .nav .nav-book{margin-left:1rem;padding:8px .95rem;}
   .nav-book ~ .lang-switch{margin-left:.7rem;gap:.1rem;}
 }
 @media(max-width:1299px){
