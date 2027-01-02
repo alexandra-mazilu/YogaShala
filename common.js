@@ -38,6 +38,10 @@ function initialLanguage() {
   try { return localStorage.getItem('lang') === 'en' ? 'en' : 'ro'; } catch (e) { return 'ro'; }
 }
 
+/* ---------- Mouse / finger or keyboard? (for the gold line around the buttons, see :focus-visible in style.css) ---------- */
+addEventListener('pointerdown', () => document.documentElement.classList.add('by-pointer'), true);
+addEventListener('keydown', e => { if (e.key === 'Tab') document.documentElement.classList.remove('by-pointer'); }, true);
+
 /* ---------- Nav ---------- */
 const nav = document.getElementById('nav');
 const navToggle = document.getElementById('navToggle');
