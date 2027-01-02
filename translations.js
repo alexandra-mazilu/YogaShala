@@ -13,8 +13,8 @@
 /* ---------- English ---------- */
 const EN = {
   /* browser tab + search results */
-  'meta.title': 'Yoga &amp; gong baths in Timișoara | Yoga Shala Shangri La',
-  'meta.description': 'Slow Hatha Yoga classes, gong baths and Peter Hess® sound massage in Timișoara (Buziașului area). The first class is free for new members.',
+  'meta.title': 'Yoga &amp; sound baths in Timișoara | Yoga Shala Shangri La',
+  'meta.description': 'Slow Hatha Yoga classes, sound baths and Peter Hess® sound “massage” in Timișoara (AEM area). The first class is free for new members.',
 
   /* menu */
   'nav.about': 'About us',
@@ -70,7 +70,7 @@ const EN = {
   'teacher.f1': 'Since 2007',
   'teacher.f1.text': 'personal Yoga practice',
   'teacher.f2.text': 'certified Yoga instructor, since 2025',
-  'teacher.f3.text': 'Sound Massage Practitioner, since 2025',
+  'teacher.f3.text': 'Sound “Massage” Practitioner, since 2025',
   'teacher.f4': 'Sound baths',
   'teacher.f4.text': 'facilitator, since 2025',
 
@@ -158,7 +158,7 @@ const EN = {
   'price.eight': 'Monthly pass, 8 classes',
   'price.sound': 'Sound therapy sessions',
   'price.bath': 'Sound bath',
-  'price.massage': 'Sound "massage" (individual)',
+  'price.massage': 'Sound “massage” (individual)',
   'price.discounts': 'Discounts',
   'price.student': 'Students / pensioners',
   'price.off': '20% off',
