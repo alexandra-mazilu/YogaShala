@@ -203,6 +203,10 @@ h2{font-size:clamp(1.9rem,4.2vw,2.9rem);color:var(--plum);margin-bottom:1.1rem;}
 .dark .script-lead{color:var(--brass-light);}
 p.lede{font-size:1.2rem;max-width:62ch;color:var(--ink-soft);}
 .dark p.lede{color:rgba(251,245,233,.78);}
+/* links inside the texts */
+p.lede a,.why-card p a,h2 a{white-space:nowrap;text-decoration-color:var(--brass);text-underline-offset:.2em;transition:color .3s;}
+p.lede a:hover,.why-card p a:hover,h2 a:hover{color:var(--brass);}
+h2 a{text-decoration-thickness:2px;text-underline-offset:.16em;}
 
 /* ---------- About / why join ---------- */
 .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center;}

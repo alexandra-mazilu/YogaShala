@@ -220,11 +220,13 @@ bathSound.addEventListener('error', endBath);
 
 /* ---------- Breath circle ---------- */
 const breathCircle = document.getElementById('breathCircle');
-const breathNote = document.getElementById('breathNote');
 let breathing = false;
 breathCircle.addEventListener('click', () => {
   if (breathing) return;
   breathing = true;
+  // quiet for the breath: the gong, the other bowls and the mini sound bath die away
+  [gongSound, bathSound, ...bowls.map(b => b.sound)].forEach(el => { if (el !== bowls[1].sound) hush(el); });
+  if (bathOn) endBath();
   setText(breathCircle, 'breath.inhale');
   breathCircle.classList.add('inhale');
   strike(bowls[1].sound, 0.4);      // the Belly bowl, softly
@@ -239,7 +241,6 @@ breathCircle.addEventListener('click', () => {
   setTimeout(() => {
     setText(breathCircle, 'breath.again');
     breathCircle.classList.remove('exhale');
-    setText(breathNote, 'breath.done');
     breathing = false;
   }, 10500);
 });
