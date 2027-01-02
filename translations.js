@@ -14,7 +14,7 @@
 const EN = {
   /* browser tab + search results */
   'meta.title': 'Yoga &amp; sound baths in Timișoara | Yoga Shala Shangri La',
-  'meta.description': 'Slow Hatha Yoga classes, sound baths and Peter Hess® sound “massage” in Timișoara (AEM area). The first class is free for new members.',
+  'meta.description': 'Slow Hatha Yoga classes, sound baths and sound “massage” with gong and Peter Hess® therapeutic Tibetan singing bowls, in Timișoara (AEM area). The first class is free for new members.',
 
   /* menu */
   'nav.about': 'About us',
